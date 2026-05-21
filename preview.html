@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>67Sushi</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#0f0f0f;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  padding:22px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(0,0,0,0.4);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+
+.logo{
+  font-size:2rem;
+  font-weight:700;
+}
+
+.logo span{
+  color:#ff3b3b;
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:30px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#ff3b3b;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:120px 8%;
+  gap:60px;
+}
+
+.hero-text{
+  max-width:600px;
+  animation:fadeUp 1s ease;
+}
+
+.hero-text h1{
+  font-size:5rem;
+  line-height:1;
+  margin-bottom:25px;
+}
+
+.hero-text p{
+  color:#cfcfcf;
+  line-height:1.8;
+  margin-bottom:35px;
+}
+
+.hero-image img{
+  width:520px;
+  border-radius:25px;
+  animation:float 4s ease-in-out infinite;
+}
+
+.btn{
+  padding:16px 35px;
+  border:none;
+  border-radius:50px;
+  background:#ff3b3b;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+}
+
+/* SECTIONS */
+
+section{
+  padding:100px 8%;
+}
+
+.section-title{
+  text-align:center;
+  font-size:3rem;
+  margin-bottom:60px;
+}
+
+/* CARDS */
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:#181818;
+  border-radius:20px;
+  overflow:hidden;
+  transition:0.4s;
+  opacity:0;
+  transform:translateY(40px);
+}
+
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.card:hover{
+  transform:translateY(-10px);
+}
+
+.card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:25px;
+}
+
+.card-content h3{
+  margin-bottom:10px;
+}
+
+.price{
+  display:block;
+  margin:15px 0;
+  color:#ff3b3b;
+  font-size:1.2rem;
+  font-weight:700;
+}
+
+.add-btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#ff3b3b;
+  color:white;
+  cursor:pointer;
+}
+
+/* CART */
+
+.cart{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  background:#ff3b3b;
+  padding:18px 22px;
+  border-radius:50px;
+  cursor:pointer;
+  font-weight:600;
+  z-index:2000;
+}
+
+.cart-box{
+  position:fixed;
+  right:-420px;
+  top:0;
+  width:380px;
+  height:100vh;
+  background:#181818;
+  padding:30px;
+  transition:0.5s;
+  z-index:3000;
+  overflow-y:auto;
+}
+
+.cart-box.active{
+  right:0;
+}
+
+.close{
+  font-size:2rem;
+  cursor:pointer;
+  position:absolute;
+  top:15px;
+  right:20px;
+}
+
+.cart-item{
+  margin:20px 0;
+  padding:15px;
+  background:#232323;
+  border-radius:12px;
+}
+
+.total{
+  margin-top:20px;
+  font-size:1.5rem;
+  color:#ff3b3b;
+}
+
+.checkout{
+  width:100%;
+  margin-top:20px;
+  padding:15px;
+  border:none;
+  border-radius:12px;
+  background:#ff3b3b;
+  color:white;
+  cursor:pointer;
+}
+
+/* REVIEWS */
+
+.reviews{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.review{
+  background:#181818;
+  padding:30px;
+  border-radius:20px;
+}
+
+.review p{
+  color:#d0d0d0;
+  line-height:1.8;
+  margin-bottom:15px;
+}
+
+/* FOOTER */
+
+footer{
+  text-align:center;
+  padding:40px;
+  background:#090909;
+  color:#777;
+}
+
+/* ANIMATIONS */
+
+@keyframes float{
+  0%,100%{
+    transform:translateY(0px);
+  }
+  50%{
+    transform:translateY(-15px);
+  }
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(50px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+  .hero{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .hero-text h1{
+    font-size:3.8rem;
+  }
+
+  .hero-image img{
+    width:100%;
+  }
+
+  nav ul{
+    display:none;
+  }
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+
+  <div class="logo">
+    67<span>Sushi</span>
+  </div>
+
+  <ul>
+    <li><a href="#">Start</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Opinie</a></li>
+  </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="hero-text">
+
+    <h1>67Sushi<br>Premium 🍣</h1>
+
+    <p>
+      Najlepsze sushi inspirowane Tokio.
+      Świeże składniki i wyjątkowy smak.
+    </p>
+
+    <button class="btn" onclick="scrollToMenu()">
+      Zobacz Menu
+    </button>
+
+  </div>
+
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=1400&auto=format&fit=crop">
+  </div>
+
+</section>
+
+<!-- MENU -->
+
+<section id="menu">
+
+  <h2 class="section-title">Nasze Sushi</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="card-content">
+        <h3>Salmon Deluxe</h3>
+        <p>Łosoś premium i avocado.</p>
+        <span class="price">39 zł</span>
+
+        <button class="add-btn"
+        onclick="addToCart('Salmon Deluxe',39)">
+          Dodaj do koszyka
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="card-content">
+        <h3>Dragon Roll</h3>
+        <p>Krewetka tempura i teriyaki.</p>
+        <span class="price">45 zł</span>
+
+        <button class="add-btn"
+        onclick="addToCart('Dragon Roll',45)">
+          Dodaj do koszyka
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1582450871972-ab5ca7a0471f?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="card-content">
+        <h3>Nigiri Set</h3>
+        <p>Świeżo przygotowane nigiri.</p>
+        <span class="price">52 zł</span>
+
+        <button class="add-btn"
+        onclick="addToCart('Nigiri Set',52)">
+          Dodaj do koszyka
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- REVIEWS -->
+
+<section id="reviews">
+
+  <h2 class="section-title">Opinie Klientów</h2>
+
+  <div class="reviews">
+
+    <div class="review">
+      <p>
+        „Najlepsze sushi jakie jadłem w Warszawie 🔥”
+      </p>
+
+      ⭐⭐⭐⭐⭐ — Kuba
+    </div>
+
+    <div class="review">
+      <p>
+        „Mega klimat i bardzo szybka dostawa.”
+      </p>
+
+      ⭐⭐⭐⭐⭐ — Oliwia
+    </div>
+
+    <div class="review">
+      <p>
+        „Dragon Roll to totalny sztos 🍣”
+      </p>
+
+      ⭐⭐⭐⭐⭐ — Bartek
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CART -->
+
+<div class="cart" onclick="openCart()">
+  🛒 Koszyk: <span id="cart-count">0</span>
+</div>
+
+<div class="cart-box" id="cartBox">
+
+  <div class="close" onclick="closeCart()">
+    ×
+  </div>
+
+  <h2>Twój Koszyk 🍣</h2>
+
+  <div id="cart-items"></div>
+
+  <div class="total">
+    Razem: <span id="total">0</span> zł
+  </div>
+
+  <button class="checkout" onclick="checkout()">
+    Zamów Teraz
+  </button>
+
+</div>
+
+<footer>
+  © 2026 67Sushi
+</footer>
+
+<script>
+
+let cart = [];
+let total = 0;
+
+const cartItems = document.getElementById("cart-items");
+const totalPrice = document.getElementById("total");
+const cartCount = document.getElementById("cart-count");
+const cartBox = document.getElementById("cartBox");
+
+function addToCart(name, price){
+
+  cart.push({name, price});
+
+  total += price;
+
+  updateCart();
+
+}
+
+function updateCart(){
+
+  cartItems.innerHTML = "";
+
+  cart.forEach(item => {
+
+    cartItems.innerHTML += `
+      <div class="cart-item">
+        🍣 ${item.name}<br>
+        💰 ${item.price} zł
+      </div>
+    `;
+
+  });
+
+  totalPrice.innerText = total;
+  cartCount.innerText = cart.length;
+
+}
+
+function openCart(){
+  cartBox.classList.add("active");
+}
+
+function closeCart(){
+  cartBox.classList.remove("active");
+}
+
+function checkout(){
+
+  if(cart.length === 0){
+    alert("Koszyk jest pusty!");
+    return;
+  }
+
+  alert("🍣 Zamówienie zostało wysłane!");
+
+  cart = [];
+  total = 0;
+
+  updateCart();
+
+  closeCart();
+
+}
+
+function scrollToMenu(){
+  document.getElementById("menu")
+  .scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+/* ANIMATION ON SCROLL */
+
+const cards = document.querySelectorAll(".card");
+
+window.addEventListener("scroll", () => {
+
+  cards.forEach(card => {
+
+    const top = card.getBoundingClientRect().top;
+
+    if(top < window.innerHeight - 100){
+      card.classList.add("show");
+    }
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
